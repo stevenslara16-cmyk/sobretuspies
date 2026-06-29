@@ -1,0 +1,901 @@
+<!index.html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MM En Tus Pies | Catálogo</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Arvo', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease; z-index: 9999; padding: 20px;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+    .modal-content { transform: scale(0.8); transition: transform 0.3s ease; }
+    .modal-overlay.active .modal-content { transform: scale(1); }
+    ::-webkit-scrollbar { display: none; }
+
+    /* CONFIGURACIÓN DE FONDO BLANCO FIJO Y TEXTOS */
+    body {
+      background-color: #ffffff !important;
+      color: #2563eb !important;
+    }
+    h1, h2, h4 {
+      color: #000000 !important;
+    }
+
+    /* ESTILOS CON COLORES ORIGINALES DE REDES SOCIALES */
+    .btn-instagram {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+      color: white !important;
+    }
+    .btn-tiktok {
+      background-color: #000000 !important;
+      color: white !important;
+      box-shadow: -2px -2px 0px #00f2fe, 2px 2px 0px #fe0979;
+    }
+    .btn-whatsapp {
+      background-color: #25d366 !important;
+      color: white !important;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen font-sans antialiased">
+
+  <!-- ENCABEZADO / HEADER -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200/40 transition-colors duration-300">
+    <div class="h-[2px] w-full bg-gradient-to-r from-transparent via-blue-500/40 to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-20 items-center">
+        
+        <!-- LOGOTIPO Y NOMBRE -->
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 flex items-center justify-center bg-transparent rounded-xl p-1 shrink-0">
+            <img class="w-full h-full object-contain rounded-lg" src="https://lh3.googleusercontent.com/d/1s4W5DrXcp7dmQDJMgVNT7-6jj9ow7ibJ" alt="Logo MM">
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl sm:text-2xl font-bold text-slate-900 uppercase leading-none tracking-tight">MM EN TUS PIES</span>
+            <p class="text-[10px] text-blue-500 font-bold tracking-[0.2em] uppercase mt-1">Calzado Original</p>
+          </div>
+        </div>
+
+        <!-- REDES SOCIALES Y CARRITO -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="https://www.instagram.com/mm_sobre_tus_pies" target="_blank" class="btn-instagram p-2.5 rounded-xl hover:scale-105 border border-white/10 transition-all duration-300 shadow-sm" title="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/50256306782" target="_blank" class="btn-whatsapp p-2.5 rounded-xl hover:scale-105 border border-white/10 transition-all duration-300 shadow-sm" title="WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6 l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@mm_sobre.tus.pies" target="_blank" class="btn-tiktok p-2.5 rounded-xl hover:scale-105 border border-white/10 transition-all duration-300 shadow-sm" title="TikTok">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+          </a>
+          <button onclick="toggleCartModal()" class="relative p-2.5 rounded-xl text-slate-700 hover:text-blue-500 bg-slate-100 border border-slate-200 shadow-sm transition-all duration-300" title="Ver Carrito">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            <span id="cartCount" class="absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- SÍGUENOS -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-end relative z-40">
+    <div class="absolute top-2 right-4 sm:right-8 flex items-center gap-2 bg-slate-50/90 backdrop-blur-md py-1 px-3 rounded-full border border-slate-200 shadow-sm animate-bounce">
+      <span class="text-[10px] font-black uppercase tracking-widest text-slate-900">¡SÍGUENOS!</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="text-blue-500 transform -rotate-45"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </div>
+  </div>
+
+  <!-- BIENVENIDA -->
+  <section class="relative text-center py-12 px-4 max-w-3xl mx-auto">
+    <h1 class="text-3xl sm:text-4xl font-bold mb-4 uppercase">Catálogo</h1>
+    <div class="h-[2px] w-24 bg-blue-500 mx-auto mb-4"></div>
+    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+      Explora nuestras exclusivas colaboraciones y estilos clásicos. Selecciona tu modelo favorito, escoge tu talla y añádelo al carrito para enviarnos tu pedido por WhatsApp.
+    </p>
+  </section>
+
+  <!-- PASOS DE COMPRA -->
+  <section class="max-w-6xl mx-auto px-4 pb-10">
+    <div class="grid grid-cols-4 gap-2 sm:gap-4">
+      <div class="flex flex-col items-center text-center bg-slate-50 border border-slate-200 p-2 rounded-2xl shadow-sm">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-blue-500 text-white rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        </div>
+        <span class="text-[9px] sm:text-xs font-bold text-slate-900 leading-tight uppercase">1. Agrega al Carrito</span>
+      </div>
+      <div class="flex flex-col items-center text-center bg-slate-50 border border-slate-200 p-2 rounded-2xl shadow-sm">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-green-500 text-white rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <span class="text-[9px] sm:text-xs font-bold text-slate-900 leading-tight uppercase">2. Cotiza WhatsApp</span>
+      </div>
+      <div class="flex flex-col items-center text-center bg-slate-50 border border-slate-200 p-2 rounded-2xl shadow-sm">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-purple-500 text-white rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <span class="text-[9px] sm:text-xs font-bold text-slate-900 leading-tight uppercase">3. Envía tus datos</span>
+      </div>
+      <div class="flex flex-col items-center text-center bg-slate-50 border border-slate-200 p-2 rounded-2xl shadow-sm">
+        <div class="w-8 h-8 sm:w-10 sm:h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center mb-1.5 shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" ry="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+        </div>
+        <span class="text-[9px] sm:text-xs font-bold text-slate-900 leading-tight uppercase">4. Elige tu Pago</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSCADOR INTELIGENTE -->
+  <section class="max-w-7xl mx-auto px-4 mb-4">
+    <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl flex flex-col sm:flex-row gap-3 items-center justify-center max-w-xl mx-auto shadow-sm">
+      <span class="font-bold text-sm text-slate-800 uppercase tracking-wider shrink-0">🔍 Buscar Estilo:</span>
+      <input type="text" id="buscadorInput" onkeyup="buscarCatalogo()" placeholder="Ej: McQueen, Clasicas, One Piece..." class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold text-slate-900 outline-none focus:border-blue-500 transition-all">
+    </div>
+  </section>
+
+  <!-- MENÚ DESLIZABLE HORIZONTAL -->
+  <section class="max-w-7xl mx-auto px-4 mb-8">
+    <div class="flex overflow-x-auto gap-3 pb-2 justify-start sm:justify-center max-w-xl mx-auto scrollbar-none">
+      <button onclick="filtrarCategoria('todos')" class="categoria-btn active bg-blue-600 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shrink-0 transition-all shadow-md">📦 Todos</button>
+      <button onclick="filtrarCategoria('preventas')" class="categoria-btn bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shrink-0 border border-slate-200 transition-all">⏳ Preventas</button>
+      <button onclick="filtrarCategoria('ofertas')" class="categoria-btn bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shrink-0 border border-slate-200 transition-all">💣 Ofertas</button>
+      <button onclick="filtrarCategoria('clasicas')" class="categoria-btn bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shrink-0 border border-slate-200 transition-all">🩴 Clásicas</button>
+      <button onclick="filtrarCategoria('Colaboraciones')" class="categoria-btn bg-slate-50 text-slate-800 text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-2.5 rounded-xl shrink-0 border border-slate-200 transition-all">🔥 Colaboraciones</button>
+
+    </div>
+  </section>
+
+  <!-- PREVENTA DE PRODUCTOS' -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6" id="productosGrid">
+      
+      <!-- 1. Rayo McQueen Con Luces -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Lightning McQueen con luces', '⚡ Modelo estructurado premium con luces LED.', 'C8 - 23/24 (16.5 cm), C9 - 25/26 (17 cm), C10 - 27/28 (18 cm), C11 - 28/29 (18.5 cm), C12 - 30 (19 cm), C13 - 30/31 (19.5 cm), J1 - 31/32 (20 cm), J2 - 33/34 (21 cm), J3 - 35 (22 cm), 4/6 - 36 (23.5 cm), 5/7 - 37 (24.5 cm), 6/8 - 38 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/1aDWLfxUKJc4hFV5Mxg-28ioT6OT7q0ko')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/1aDWLfxUKJc4hFV5Mxg-28ioT6OT7q0ko" alt="McQueen"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Rayo McQueen con luces</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 2. Rayo McQueen Classic (Sin Luces) -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Lightning McQueen Classic', '⚡ El icónico diseño del número 95 en su versión clásica.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 700.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="McQueen Classic"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Rayo McQueen sin luces</h3><p class="text-base font-black text-blue-600">Q 700.00</p></div>
+      </div>
+
+      <!-- 3. Batman -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Batman Batmobile', '🦇 Diseño estructural inspirado en el Batmóvil y alerones traseros.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Batman"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Batman Batmobile</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 4. Bob Esponja -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Bob Esponja Classic', '🧽 Textura porosa original y dijes interactivos en 3D.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bob Esponja"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bob Esponja</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 5. Buzz Lightyear -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Toy Story Buzz Lightyear', '🚀 Colores oficiales del traje espacial y dijes láser.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Buzz"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Buzz Lightyear</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 6. Chopper -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('One Piece x Chopper All-Terrain', '🏴‍☠️ Modelo todoterreno texturizado con rostro interactivo 3D.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Chopper"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Chopper One Piece</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 7. Doraemon -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Doraemon Classic', '🐱 Detalles exclusivos con cascabel dorado y la puerta mágica.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Doraemon"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Doraemon</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 8. Goku -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Dragon Ball Z x Goku Sayan', '🐉 Diseñado con el naranja del Gi de combate y Esfera del Dragón 3D.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Goku"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Goku Dragon Ball</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 9. Los Simpsons Sketch -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Los Simpsons Homero', '🍩 Cubierto de un patrón estilo boceto con toda la familia.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm), 8/10 - 40/41 (27 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Simpsons"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Homero Los Simpsons</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 10. Ígor -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Disney Ígor', '🐴 Rostro del adorable personaje con orejas y flequillo de felpa real.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Igor"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Ígor (Winnie Pooh)</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 11. Inosuke -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Demon Slayer x Inosuke All-Terrain', '🐗 Suela todoterreno con franja de felpa marrón y dijes premium.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Inosuke"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Inosuke Demon Slayer </h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 12. Krusty -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Los Simpsons x Krusty Burger', '🤡 Homenaje a Krusty el Payaso con gran moño azul frontal.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Krusty"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Krusty Los Simpsons</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 13. LEGO Blanco -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x LEGO Classic White', '🧱 Edición especial en blanco puro con bloques LEGO laterales.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Lego Blanco"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">LEGO Classic White</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 14. LEGO Negro -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x LEGO Classic Black', '🧱 Diseño urbano en negro destacado por bloques reales de colores.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Lego Negro"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">LEGO Classic Black</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 15. LEGO Flores -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x LEGO Black Icons Flower', '🧱 Edición limitada monocromática con flores armables 3D.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Lego Flores"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">LEGO Full Black</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 16. LEGO Rosa -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x LEGO Classic Pink', '🧱 Monocromático en rosa chicle texturizado con bloques y pines.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Lego Rosa"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">LEGO Classic Pink</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 17. Luffy -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('One Piece x Luffy Gear Clog', '🏴‍☠️ Diseñado con bocetos del manga y correa de tela amarilla.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Luffy"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Luffy One Piece</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 18. Mate -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Cars Tow Mater', '🚜 Modelo único en marrón con gancho de remolque en 3D trasero.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Mate"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Cars Matte</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 19. Mike Wazowski -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Monsters Inc. x Mike Wazowski', '👁️ Color verde neón original con enorme ojo frontal 3D.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Mike"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Monsters Inc. Mike</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 20. Patricio -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Patricio Estrella Classic', '🌟 Homenaje al tierno personaje con pantalones florales inferiores.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Patricio"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Patricio Estrella</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 21. Pokémon -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Pokémon Charizard vs Blastoise', '⚡ Par asimétrico premium con gráficos y dijes elementales.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Pokemon"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Pokémon Charizard vs Blastoise</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 22. Winnie Pooh -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Disney Winnie the Pooh', '🍯 Tarro de miel chorreando y un tierno dije peluche frontal.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Pooh"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Winnie the Pooh</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 23. R2-D2 -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Star Wars x R2-D2 Classic', '🤖 Diseño inspirado en el droide mecánico con gráficos de armadura.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="R2D2"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Star Wars R2-D2</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 24. Baby Yoda (Grogu) -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Star Wars x Grogu Baby Yoda', '🌌 Color crema con rostro tridimensional de Grogu abrazando el empeine.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Grogu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Star Wars Grogu</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 25. Sasuke -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Naruto Shippuden x Sasuke Uchiha', '🌀 Color morado con cuerda trenzada rosa 3D estilo cinturón.', '5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Sasuke"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Sasuke Uchiha</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 26. Shrek -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Shrek Classic', '🧅 Edición de colección texturizada con orejas y nariz 3D.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Shrek"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Shrek Dreamworks</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 27. Snoopy -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs x Peanuts Snoopy', '🐶 Diseño minimalista con bocetos y dijes interactivos 3D.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Snoopy"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Peanuts Snoopy</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 28. Spider-Man Clásico -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Marvel x Spider-Man Classic', '🕸️ Patrón de telarañas rojas, suela azul y dijes oficiales.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Spiderman"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Spider-Man Classic</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 29. Spider-Man Todoterreno -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Marvel x Spider-Man All-Terrain', '🕷️ Suela reforzada de alta tracción y correa ajustable tejida.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm), M11 - 45/46 (30 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Spiderman AT"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Spider-Man All-Terrain</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 30. Stranger Things -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Stranger Things Demogorgon V2', '📻 Tonos oscuros estilo dimensión espejo y cabeza de Demogorgon.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Stranger"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Stranger Things Demogorgon</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 31. Woody -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Toy Story x Woody Sheriff', '🤠 Patrón de chaleco de vaca, camisa a cuadros y estrella dorada.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Woody"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Toy Story Woody Sheriff</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- 32. Zenitsu -->
+      <div class="product-card-item todos preventas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Demon Slayer x Zenitsu All-Terrain', '⚡ Patrón de triángulos blancos, correas de haori y dije de Chuntaro.', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 800.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Demon Slayer Zenitsu</h3><p class="text-base font-black text-blue-600">Q 800.00</p></div>
+      </div>
+
+      <!-- INICIO: PRODUCTO COLABORACIONES-->
+      <!-- 0.1 Naruto-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Naruto Uzumaki x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm), 10/12 - 44 (29 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Naruto Uzumaki</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>
+
+      <!-- 0.2 Itachi-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Itachi Uchiha x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Itachi Uchiha</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>
+
+      <!-- 0.3 Minecraft-->
+      <div class="product-card-item todos ofertas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Minecraft x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm)', 'Q 500.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Minecraft</h3><p class="text-base font-black text-blue-600">Q 500.00</p></div>
+      </div>
+
+      <!-- 0.4 Mickie & Minnie Mouse-->
+      <div class="product-card-item todos ofertas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Mickie & Minnie Mouse x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm), 8/10 - 40/41 (27 cm), 9/11 - 42/43 (28 cm)', 'Q 500.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Mickie & Minnie Mouse</h3><p class="text-base font-black text-blue-600">Q 500.00</p></div>
+      </div> 
+
+      <!-- 0.5 Kitty Sanrio-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Hello Kitty x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Hello Kitty Sanrio</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>
+
+      <!-- 0.6 Kitty Rojo-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Hello Kitty x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Hello Kitty Rojo</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>
+
+      <!-- 0.7 Kitty Blanco-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Hello Kitty x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm), 6/8 - 38/39 (25 cm), 7/9 - 39/40 (26 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Hello Kitty Blanco</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>  
+
+      <!-- 0.8 Spiderman-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Spiderman x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Spiderman </h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>
+
+      <!-- 0.9 Bape Negro-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Hello Kitty x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bape Negro</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>
+
+      <!-- 0.10 Bape Verde-->
+      <div class="product-card-item todos colaboraciones group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Hello Kitty x Crocs', 'DESCRIPCION BREVE DE LA CROCS', '4/6 - 36/37 (23.5 cm), 5/7 - 37/38 (24.5 cm)', 'Q 600.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2"><img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Zenitsu"></div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white"><h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Baper Verde</h3><p class="text-base font-black text-blue-600">Q 600.00</p></div>
+      </div>   
+
+      <!-- INICIO: PRODUCTO BAYABAND-->
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Negro', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Negro">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Negro</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Clasicas Blanco', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Blanco">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Blanco</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Rosa', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Rosa">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Rosa</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Lila', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Lila">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Lila</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Celeste', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Celeste">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Celeste</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>  
+
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Beige con azul', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Beige con azul">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Beige con azul</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Azul con rojo', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Azul con rojo">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Azul con rojo</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>  
+
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Gris con rojo', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Gris con rojo">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Gris con rojo</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Gris con verde', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Gris con verde">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Gris con verde</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>  
+
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Rojo', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Rojo">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Rojo</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocs Bayaband Beige con negro', '👟 Estilo urbano y deportivo con su icónica banda lateral texturizada.', 'TALLAS_AQUÍ', 'Q 340.00', 'https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/d/TU_ID_DE_DRIVE" alt="Bayaband Beige con negro">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Bayaband Beige con negro</h3>
+          <p class="text-base font-black text-blue-600">Q 340.00</p>
+        </div>
+      </div>  
+
+      <!-- INICIO: PRODUCTO CROCSBAND-->
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocband Negro', '👟 Diseño clásico de inspiración retro con banda deportiva de perfil delgado.', 'TALLAS_AQUÍ', 'Q 350.00', 'TU_ID_DE_DRIVE_AQUÍ')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="TU_ID_DE_DRIVE_AQUÍ" alt="Crocband Negro">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Crocband Negro</h3>
+          <p class="text-base font-black text-blue-600">Q 350.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocband azul', '👟 Diseño clásico de inspiración retro con banda deportiva de perfil delgado.', 'TALLAS_AQUÍ', 'Q 350.00', 'TU_ID_DE_DRIVE_AQUÍ')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="TU_ID_DE_DRIVE_AQUÍ" alt="Crocband azul">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Crocband azul</h3>
+          <p class="text-base font-black text-blue-600">Q 350.00</p>
+        </div>
+      </div>
+
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Crocband Blanco', '👟 Diseño clásico de inspiración retro con banda deportiva de perfil delgado.', 'TALLAS_AQUÍ', 'Q 350.00', 'TU_ID_DE_DRIVE_AQUÍ')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="TU_ID_DE_DRIVE_AQUÍ" alt="Crocband Blanco">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Crocband Blanco</h3>
+          <p class="text-base font-black text-blue-600">Q 350.00</p>
+        </div>
+      </div>
+
+      <!-- INICIO: PRODUCTO YUKON-->
+      <div class="product-card-item todos clasicas group bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md hover:border-blue-500/40 transition-all duration-300 cursor-pointer" 
+           onclick="openModal('Yukon', '👟 Diseño clásico de inspiración retro con banda deportiva de perfil delgado.', 'TALLAS_AQUÍ', 'Q 350.00', 'TU_ID_DE_DRIVE_AQUÍ')">
+        <div class="aspect-[4/5] overflow-hidden bg-slate-100 flex items-center justify-center p-2">
+          <img class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500" src="TU_ID_DE_DRIVE_AQUÍ" alt="Yukon">
+        </div>
+        <div class="p-4 text-center border-t border-slate-200 bg-white">
+          <h3 class="text-sm sm:text-base font-bold text-[#a855f7] truncate mb-1">Yukon Cafe</h3>
+          <p class="text-base font-black text-blue-600">Q 350.00</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- VENTANA DETALLE DE PRODUCTO -->
+  <div class="modal-overlay" id="productModal" onclick="closeModal(event)">
+    <div class="modal-content bg-white border-2 border-slate-200 max-w-md w-full p-6 rounded-2xl relative text-center shadow-2xl">
+      <button onclick="document.getElementById('productModal').classList.remove('active')" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-slate-950 font-bold">&times;</button>
+      <div class="w-full aspect-[4/5] max-h-56 bg-slate-100 rounded-xl p-2 mb-4 flex items-center justify-center">
+        <img id="modalImg" class="max-h-full max-w-full object-contain" src="" alt="Calzado">
+      </div>
+      <h2 id="modalTitle" class="text-xl font-bold mb-1 text-slate-900"></h2>
+      <div id="modalPrice" class="text-2xl font-black text-blue-600 mb-2"></div>
+      <p id="modalDesc" class="text-xs text-slate-500 mb-4 px-2 leading-relaxed"></p>
+      
+      <!-- CONTENEDOR DE BOTONES DE TALLAS -->
+      <div class="max-w-xs mx-auto mb-6 text-center">
+        <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-widest mb-2.5">Selecciona tu Talla:</span>
+        <div id="modalSizesGrid" class="flex flex-wrap gap-2 justify-center">
+          <!-- Las cajas se dibujan dinámicamente aquí -->
+        </div>
+      </div>
+      
+      <button onclick="agregarAlCarritoDesdeModal()" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white p-3.5 rounded-xl font-bold text-sm transition-colors shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        Añadir al Carrito
+      </button>
+    </div>
+  </div>
+
+  <!-- VENTANA DESGLOSE DEL CARRITO -->
+  <div class="modal-overlay" id="cartModal" onclick="closeCartModalOutside(event)">
+    <div class="modal-content bg-white border-2 border-slate-200 max-w-md w-full p-6 rounded-2xl relative shadow-2xl text-left">
+      <button onclick="toggleCartModal()" class="absolute top-3 right-4 text-2xl text-slate-400 hover:text-slate-950 font-bold">&times;</button>
+      <h2 class="text-xl font-bold mb-4 text-slate-900 uppercase tracking-tight text-center">Tu Pedido</h2>
+      
+      <div id="cartItemsContainer" class="max-h-60 overflow-y-auto space-y-3 mb-6 pr-1"></div>
+
+      <div class="border-t border-slate-200 pt-4 mb-6">
+        <div class="flex justify-between font-bold text-slate-900">
+          <span>Total de pares:</span>
+          <span id="cartTotalItems">0</span>
+        </div>
+      </div>
+
+      <button onclick="enviarPedidoAWhatsApp()" class="w-full flex items-center justify-center gap-2 bg-[#25d366] hover:bg-[#1ebd58] text-white p-3.5 rounded-xl font-bold text-sm transition-colors shadow-md">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Confirmar Pedido por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const celularNegocio = "50256306782"; 
+
+    let carrito = [];
+    let productoActualEnModal = null;
+    let tallaSeleccionadaActual = "";
+
+    /* FUNCIÓN ALIENXPRESS: DIBUJA BOTONES Y CONTROL DE STOCK TACHADO */
+    function openModal(name, desc, sizesText, price, imgSrc) {
+      productoActualEnModal = { name, price, imgSrc };
+      tallaSeleccionadaActual = ""; 
+
+      document.getElementById('modalTitle').innerText = name;
+      document.getElementById('modalDesc').innerText = desc;
+      document.getElementById('modalPrice').innerText = price;
+      document.getElementById('modalImg').src = imgSrc;
+      
+      const sizesContainer = document.getElementById('modalSizesGrid');
+      sizesContainer.innerHTML = '';
+      
+      const cleanSizes = sizesText.split(',');
+      cleanSizes.forEach(size => {
+        if(size.trim() !== "") {
+          let sizeVal = size.trim();
+          let estaAgotado = false;
+
+          // Si el producto termina con asterisco (*), el sistema lo lee como agotado
+          if (sizeVal.endsWith('*')) {
+            sizeVal = sizeVal.replace('*', '');
+            estaAgotado = true;
+          }
+
+          const btn = document.createElement('button');
+          btn.innerText = sizeVal;
+          
+          if (estaAgotado) {
+            // Estilo AliExpress Agotado: Opaco, gris, tachado y deshabilitado
+            btn.className = 'bg-slate-100 text-slate-400 line-through px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200/60 opacity-50 cursor-not-allowed';
+            btn.disabled = true;
+          } else {
+            // Estilo AliExpress Disponible: Interactivo y limpio
+            btn.className = 'size-badge-btn bg-slate-50 text-slate-800 px-3.5 py-2 rounded-xl text-xs font-bold border-2 border-slate-200 hover:border-blue-500/50 transition-all min-w-[50px]';
+            
+            btn.onclick = () => {
+              document.querySelectorAll('.size-badge-btn').forEach(b => {
+                b.classList.remove('border-blue-600', 'bg-blue-50', 'text-blue-600');
+                b.classList.add('bg-slate-50', 'text-slate-800', 'border-slate-200');
+              });
+              
+              btn.classList.remove('bg-slate-50', 'text-slate-800', 'border-slate-200');
+              btn.classList.add('border-blue-600', 'bg-blue-50', 'text-blue-600');
+              tallaSeleccionadaActual = sizeVal;
+            };
+          }
+          
+          sizesContainer.appendChild(btn);
+        }
+      });
+
+      document.getElementById('productModal').classList.add('active');
+    }
+
+    function closeModal(event) {
+      if (event.target === document.getElementById('productModal')) {
+        document.getElementById('productModal').classList.remove('active');
+      }
+    }
+
+    function buscarCatalogo() {
+      const termino = document.getElementById('buscadorInput').value.toLowerCase();
+      const items = document.querySelectorAll('.product-card-item');
+
+      items.forEach(item => {
+        const nombreProducto = item.querySelector('h3').innerText.toLowerCase();
+        if (nombreProducto.includes(termino)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function filtrarCategoria(categoria) {
+      document.querySelectorAll('.categoria-btn').forEach(btn => {
+        btn.classList.remove('active', 'bg-blue-600', 'text-white', 'shadow-md');
+        btn.classList.add('bg-slate-50', 'text-slate-800', 'border', 'border-slate-200');
+      });
+      
+      const btnActivo = event.currentTarget;
+      btnActivo.classList.remove('bg-slate-50', 'text-slate-800', 'border', 'border-slate-200');
+      btnActivo.classList.add('active', 'bg-blue-600', 'text-white', 'shadow-md');
+
+      const items = document.querySelectorAll('.product-card-item');
+      items.forEach(item => {
+        if (categoria === 'todos' || item.classList.contains(categoria)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    }
+
+    function agregarAlCarritoDesdeModal() {
+      if (!tallaSeleccionadaActual) {
+        alert("Por favor, selecciona una talla antes de añadir al carrito.");
+        return;
+      }
+
+      const existe = carrito.find(item => item.name === productoActualEnModal.name && item.size === tallaSeleccionadaActual);
+
+      if (existe) {
+        existe.quantity += 1;
+      } else {
+        carrito.push({
+          name: productoActualEnModal.name,
+          price: productoActualEnModal.price,
+          size: tallaSeleccionadaActual,
+          quantity: 1
+        });
+      }
+
+      actualizarContadorCarrito();
+      document.getElementById('productModal').classList.remove('active');
+      alert(`¡${productoActualEnModal.name} (Talla: ${tallaSeleccionadaActual}) añadido al carrito!`);
+    }
+
+    function actualizarContadorCarrito() {
+      const badge = document.getElementById('cartCount');
+      const totalItems = carrito.reduce((sum, item) => sum + item.quantity, 0);
+      
+      if (totalItems > 0) {
+        badge.innerText = totalItems;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function toggleCartModal() {
+      const modal = document.getElementById('cartModal');
+      modal.classList.toggle('active');
+      if (modal.classList.contains('active')) {
+        renderCartItems();
+      }
+    }
+
+    function closeCartModalOutside(event) {
+      if (event.target === document.getElementById('cartModal')) {
+        toggleCartModal();
+      }
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cartItemsContainer');
+      const totalItemsSpan = document.getElementById('cartTotalItems');
+      container.innerHTML = '';
+
+      if (carrito.length === 0) {
+        container.innerHTML = '<p class="text-center text-sm text-slate-400 py-6">Tu carrito está vacío.</p>';
+        totalItemsSpan.innerText = "0";
+        return;
+      }
+
+      carrito.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-100';
+        row.innerHTML = `
+          <div class="flex-1 pr-2">
+            <h4 class="font-bold text-sm text-slate-900 truncate">${item.name}</h4>
+            <p class="text-xs text-slate-500">Talla: <span class="font-semibold text-blue-500">${item.size}</span> | Cant: ${item.quantity}</p>
+            <p class="text-xs font-bold text-slate-700 mt-0.5">${item.price}</p>
+          </div>
+          <button onclick="eliminarDelCarrito(${index})" class="text-red-500 hover:text-red-600 text-xs font-bold p-1 px-2 border border-red-500/20 hover:border-red-500/50 rounded-lg transition-colors">✕</button>
+        `;
+        container.appendChild(row);
+      });
+
+      totalItemsSpan.innerText = carrito.reduce((sum, item) => sum + item.quantity, 0);
+    }
+
+    function eliminarDelCarrito(index) {
+      carrito.splice(index, 1);
+      actualizarContadorCarrito();
+      renderCartItems();
+    }
+
+    function enviarPedidoAWhatsApp() {
+      if (carrito.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+
+      let mensaje = "¡Hola! Vengo desde la página web y quiero realizar el siguiente pedido:\n\n";
+
+      carrito.forEach(item => {
+        mensaje += `  Pedido: ${item.quantity} ${item.name}\n`;
+        mensaje += `  Talla: ${item.size}\n`;
+        mensaje += `  Precio: ${item.price}\n\n`;
+      });
+    
+      mensaje += "Quedo atento para que verifiquen mi pedido y coordinar el pago y envío.";
+
+      const urlWa = `https://wa.me/${celularNegocio}?text=${encodeURIComponent(mensaje)}`;
+      window.open(urlWa, '_blank');
+    }
+  </script>
+
+</body>
+</html>
